@@ -1,0 +1,16 @@
+name: shared-brain
+version: 1.0.0
+description: "Read and write the team's Shared Brain (a private GitHub repo used as a shared logbook by Hermes, Grok and Claude). Adds tools to read files, list folders, add a dated note to LOG.md and create or update task files. Works only on the one repo named in SHARED_BRAIN_REPO."
+author: "Claude Code for David Otogie"
+provides_tools:
+  - shared_brain_read
+  - shared_brain_list
+  - shared_brain_log_note
+  - shared_brain_task
+provides_hooks:
+  - pre_llm_call
+requires_env:
+  - name: SHARED_BRAIN_TOKEN
+    description: "GitHub fine-grained token with access to ONLY the shared-brain repo, Contents: Read and write"
+    url: "https://github.com/settings/personal-access-tokens/new"
+    secret: true
